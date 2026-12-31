@@ -5,7 +5,7 @@
   --font-sans:
     'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
-  --font-serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   --font-mono:
     'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
@@ -25,11 +25,14 @@
   --border-strong: #4a465f;
   --selection-bg: #a39ed0;
   --selection-text: #050505;
+  --measure-article: 44rem;
   --size-body: 1rem;
   --size-label: 0.875rem;
   --size-meta: 0.75rem;
   --size-post-deck: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --size-post-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+  --size-post-body: clamp(1.125rem, 1.053rem + 0.31vw, 1.25rem);
+  --size-post-summary: var(--size-post-body);
+  --size-post-title: clamp(1.75rem, 1.316rem + 1.85vw, 2.5rem);
   --size-display: clamp(2rem, 1.5rem + 2vw, 3rem);
   color-scheme: dark;
 }
@@ -237,11 +240,11 @@
 }
 
 .prose {
-  max-width: 38rem;
+  max-width: var(--measure-article);
   color: var(--text-prose);
   font-family: var(--font-serif);
   font-size: var(--size-post-body);
-  letter-spacing: 0.004em;
+  letter-spacing: 0;
   line-height: 1.7;
   --tw-prose-body: var(--text-prose);
   --tw-prose-headings: var(--text);
@@ -265,8 +268,8 @@
   color: var(--text);
   font-family: var(--font-serif);
   font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
   scroll-margin-top: 2rem;
   text-wrap: balance;
 }
@@ -277,20 +280,39 @@
 }
 
 .prose h2 {
-  margin-top: 2.5em;
-  font-size: clamp(1.5rem, 1.2rem + 1.1vw, 1.875rem);
+  margin-top: 3em;
+  margin-bottom: 0.75em;
+  font-size: clamp(1.375rem, 1.23rem + 0.62vw, 1.625rem);
+  letter-spacing: -0.005em;
 }
 
 .prose h3 {
-  font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: clamp(1.25rem, 1.178rem + 0.31vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .prose h4 {
-  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  font-weight: 600;
 }
 
 .prose p {
+  margin-block: 1.3em;
   text-wrap: pretty;
+}
+
+.prose :is(h1, h2, h3, h4, hr) + p,
+.prose > p:first-child,
+.prose blockquote > p:first-child {
+  margin-top: 0;
+}
+
+.prose > p:last-child,
+.prose blockquote > p:last-child {
+  margin-bottom: 0;
 }
 
 .prose a {
@@ -314,9 +336,11 @@
   background: var(--surface);
   color: var(--accent-hover);
   font-family: var(--font-mono);
-  font-size: 0.86em;
+  font-size: 0.82em;
   font-weight: 400;
   overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .prose :not(pre) > code::before,
@@ -361,6 +385,16 @@
   border-left: 1px solid var(--accent);
   color: var(--text-muted);
   font-style: italic;
+  font-weight: 400;
+}
+
+.prose blockquote p {
+  margin-block: 0.85em;
+}
+
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
 }
 
 .prose .anchor {
@@ -376,12 +410,16 @@
   opacity: 1;
 }
 
-.prose :where(strong):not(:where([class~='not-prose'] *)) {
-  color: inherit;
-}
-
 .prose.article-body {
   margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .prose.article-body > pre {
+    width: fit-content;
+    min-width: 100%;
+    max-width: calc(100% + 6rem);
+  }
 }
 
 .rehype-code-title {

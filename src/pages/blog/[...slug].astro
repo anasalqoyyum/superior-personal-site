@@ -118,8 +118,8 @@ const alternateLanguage = lang === 'ID' ? 'English' : 'Bahasa Indonesia'
   }
 
   .article-header {
-    max-width: 38rem;
-    margin-inline: auto;
+    max-width: var(--measure-article);
+    margin: 0 auto 3rem;
   }
 
   .article-kicker {
@@ -142,27 +142,27 @@ const alternateLanguage = lang === 'ID' ? 'English' : 'Bahasa Indonesia'
 
   .article-header h1 {
     margin-top: 1rem;
-    font-size: var(--size-display);
+    font-size: var(--size-post-title);
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.04;
+    letter-spacing: -0.01em;
+    line-height: 1.14;
     text-wrap: balance;
   }
 
   .article-summary {
-    max-width: 43rem;
-    margin-top: 1.6rem;
+    max-width: var(--measure-article);
+    margin-top: 1.25rem;
     color: var(--text-muted);
     font-family: var(--font-serif);
-    font-size: var(--size-post-deck);
-    line-height: 1.45;
+    font-size: var(--size-post-summary);
+    line-height: 1.5;
     text-wrap: pretty;
   }
 
   .article-meta {
     display: flex;
-    max-width: 38rem;
+    max-width: var(--measure-article);
     margin-top: 2.5rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
@@ -187,13 +187,9 @@ const alternateLanguage = lang === 'ID' ? 'English' : 'Bahasa Indonesia'
     object-fit: cover;
   }
 
-  .article-header {
-    margin-bottom: 4rem;
-  }
-
   .article-cover {
     max-width: 56rem;
-    margin: 0 auto 4rem;
+    margin: 0 auto 3.5rem;
   }
 
   .article-cover img {
@@ -214,7 +210,7 @@ const alternateLanguage = lang === 'ID' ? 'English' : 'Bahasa Indonesia'
 
   .article-footer {
     display: flex;
-    max-width: 38rem;
+    max-width: var(--measure-article);
     margin: 4.5rem auto 0;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
