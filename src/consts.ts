@@ -1,6 +1,6 @@
 export const SITE_TITLE = 'Anas Alqoyyum'
 export const SITE_DESCRIPTION =
-  "Hey, my name is Anas Alqoyyum. I'm a Software Engineer mostly focuses on Frontend Engineer in which primarily revolves around React and TypeScript."
+  "I'm Anas Alqoyyum, a software engineer at AccelByte. I work across the whole stack, lately on internal analytics and our developer AI assistant."
 export const SOCIAL_LINK = [
   ['GitHub', 'https://github.com/anasalqoyyum/'],
   ['LinkedIn', 'https://www.linkedin.com/in/anasalqoyyum/'],
