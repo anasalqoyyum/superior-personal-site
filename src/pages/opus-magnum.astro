@@ -5,201 +5,176 @@ import { opusMagnumSolutions } from '../utils/opus-magnum'
 const title = 'Opus Magnum Solutions'
 const description =
   'A gallery of my Opus Magnum solutions, with puzzle name, cost, cycles, and area.'
-
-const formatMetric = (value: number | null, suffix = '') =>
-  value === null ? 'N/A' : `${value.toLocaleString('en')}${suffix}`
+const [firstSolution] = opusMagnumSolutions
 ---
 
-<Layout title={`${title} — Anas Alqoyyum`} description={description}>
-  <header class="page-heading">
-    <h1>{title}</h1>
-  </header>
+<Layout
+  title={`${title} — Anas Alqoyyum`}
+  description={description}
+  trail={{ label: 'Opus Magnum' }}
+  width="wide"
+>
+  <h1 class="sr-only">{title}</h1>
 
-  <section class="solution-ledger" aria-label="Opus Magnum solutions">
-    {opusMagnumSolutions.map((solution, index) => (
-      <article class="solution-entry">
+  <div class="gallery recede" data-gallery>
+    <div>
+      <div class="columns head quiet" aria-hidden="true">
+        <span></span>
+        <span>cost</span>
+        <span>cycles</span>
+        <span>area</span>
+      </div>
+      <ol>
+        {opusMagnumSolutions.map((solution, index) => (
+          <li>
+            <a
+              class="columns"
+              href={solution.src}
+              aria-label={`Play ${solution.puzzleName}, cost ${solution.cost}, cycles ${solution.cycles}, area ${solution.area}`}
+              aria-current={index === 0 ? 'true' : undefined}
+              data-name={solution.puzzleName}
+            >
+              <span>{solution.puzzleName}</span>
+              <span>{solution.cost}</span>
+              <span>{solution.cycles}</span>
+              <span>{solution.area}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <figure data-player>
+      <video
+        src={firstSolution.src}
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      ></video>
+      <figcaption>
+        <span data-player-name>{firstSolution.puzzleName}</span>
         <a
-          href={solution.src}
+          class="quiet quiet-link"
+          href={firstSolution.src}
           target="_blank"
           rel="noreferrer noopener"
-          aria-label={`Open ${solution.puzzleName} recording in a new tab`}
         >
-          <div class="media-frame">
-            {solution.mimeType === 'video/webm' ? (
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload={index < 4 ? 'auto' : 'metadata'}
-              >
-                <source src={solution.src} type="video/webm" />
-              </video>
-            ) : (
-              <img
-                src={solution.src}
-                alt={`Opus Magnum solution for ${solution.puzzleName}`}
-                loading={index < 4 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            )}
-            <span>open recording ↗</span>
-          </div>
-
-          <header>
-            <div>
-              <h2>{solution.puzzleName}</h2>
-              {solution.capturedAtLabel && (
-                <time datetime={solution.capturedAtRaw ?? undefined}>
-                  {solution.capturedAtLabel}
-                </time>
-              )}
-            </div>
-
-            <dl>
-              <div>
-                <dt>Cost</dt>
-                <dd>{formatMetric(solution.cost, 'G')}</dd>
-              </div>
-              <div>
-                <dt>Cycles</dt>
-                <dd>{formatMetric(solution.cycles)}</dd>
-              </div>
-              <div>
-                <dt>Area</dt>
-                <dd>{formatMetric(solution.area)}</dd>
-              </div>
-            </dl>
-          </header>
+          open recording
         </a>
-      </article>
-    ))}
-  </section>
+      </figcaption>
+    </figure>
+  </div>
 </Layout>
 
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]')
+  const player = gallery?.querySelector<HTMLElement>('[data-player]')
+  const video = player?.querySelector('video')
+  const playerName = player?.querySelector('[data-player-name]')
+  const recordingLink = player?.querySelector('a')
+
+  if (gallery && player && video && playerName && recordingLink) {
+    const stacked = matchMedia('(max-width: 62.5rem)')
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+    video.controls = reducedMotion
+
+    const placePlayer = () => {
+      const row = gallery.querySelector('[aria-current]')?.closest('li')
+      if (stacked.matches) row?.append(player)
+      else gallery.append(player)
+    }
+
+    const play = () => {
+      // Browsers reject play() when they block autoplay or a newer clip loads.
+      if (!reducedMotion) video.play().catch(() => {})
+    }
+
+    gallery.addEventListener('click', event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>(
+        'a[data-name]'
+      )
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
+      event.preventDefault()
+
+      gallery.querySelector('[aria-current]')?.removeAttribute('aria-current')
+      link.setAttribute('aria-current', 'true')
+      video.src = link.href
+      recordingLink.href = link.href
+      playerName.textContent = link.dataset.name ?? ''
+      placePlayer()
+      play()
+    })
+
+    stacked.addEventListener('change', placePlayer)
+    placePlayer()
+    play()
+  }
+</script>
+
 <style>
-  .solution-ledger {
+  .gallery {
     display: grid;
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-content: space-between;
+    gap: 2rem;
+    grid-template-columns: 25rem minmax(0, 37.5rem);
   }
 
-  .solution-entry {
-    min-width: 0;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+  .columns {
+    display: grid;
+    text-align: right;
+    grid-template-columns: minmax(0, 1fr) 5ch 7ch 5ch;
   }
 
-  .solution-entry > a {
+  .columns > :first-child {
+    text-align: left;
+  }
+
+  a.columns {
+    transition: color 160ms;
+  }
+
+  a.columns:hover {
+    color: #fff;
+  }
+
+  a.columns[aria-current] {
+    color: var(--accent);
+  }
+
+  figure {
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  video {
     display: block;
-    height: 100%;
-    padding: clamp(1rem, 2.5vw, 1.75rem);
-  }
-
-  .media-frame {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border: 1px solid var(--border-strong);
+    width: 100%;
+    aspect-ratio: 826 / 647;
     background: var(--surface);
   }
 
-  .media-frame img,
-  .media-frame video {
-    width: 100%;
-    height: 100%;
-    filter: saturate(0.72) brightness(0.82);
-    object-fit: cover;
-    transition:
-      filter 320ms cubic-bezier(0.32, 0.72, 0, 1),
-      transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .media-frame span {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    padding: 0.45rem 0.6rem;
-    background: var(--bg);
-    color: var(--accent);
-    font-size: var(--size-meta);
-    opacity: 0;
-    transform: translateY(100%);
-    transition:
-      opacity 260ms cubic-bezier(0.32, 0.72, 0, 1),
-      transform 260ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  .solution-entry a:hover .media-frame img,
-  .solution-entry a:hover .media-frame video {
-    filter: saturate(0.9) brightness(0.95);
-    transform: scale(1.015);
-  }
-
-  .solution-entry a:hover .media-frame span {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .solution-entry header {
-    padding-top: 1rem;
-  }
-
-  .solution-entry header > div:first-child {
+  figcaption {
     display: flex;
-    align-items: baseline;
+    margin-top: 0.625rem;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 2ch;
   }
 
-  h2 {
-    font-size: var(--size-body);
-    font-weight: 500;
-    line-height: 1.5;
-    transition: color 240ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
+  @media (max-width: 62.5rem) {
+    .gallery {
+      font-size: 0.9375rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
 
-  time {
-    color: var(--text-muted);
-    font-size: var(--size-meta);
-    white-space: nowrap;
-  }
+    a.columns {
+      padding-block: 0.3rem;
+    }
 
-  dl {
-    display: grid;
-    margin-top: 1rem;
-    padding-top: 0.8rem;
-    border-top: 1px dashed var(--border-strong);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  dl div + div {
-    padding-left: 1rem;
-    border-left: 1px solid var(--border);
-  }
-
-  dt {
-    color: var(--text-muted);
-    font-size: var(--size-meta);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  dd {
-    margin-top: 0.25rem;
-    color: var(--text);
-    font-size: var(--size-label);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .solution-entry a:hover h2 {
-    color: var(--accent-hover);
-  }
-
-  @media (max-width: 46rem) {
-    .solution-ledger {
-      grid-template-columns: 1fr;
+    figure {
+      position: static;
+      padding-block: 0.25rem 1rem;
     }
   }
 </style>

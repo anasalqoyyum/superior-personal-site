@@ -1,0 +1,214 @@
+---
+import { getImage } from 'astro:assets'
+import avatar from '../assets/images/avatar.png'
+
+interface Props {
+  href: string
+  trail?: { label: string; href?: string }
+}
+
+const { href, trail } = Astro.props
+const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
+---
+
+<span class:list={['name-line', trail && 'name-line--trail']}>
+  <a class="site-name" href={href} data-portrait="closed">
+    <span class="portrait">
+      <span class="portrait-clip">
+        <img
+          src={portrait.src}
+          width={portrait.attributes.width}
+          height={portrait.attributes.height}
+          alt=""
+        />
+      </span>
+    </span>
+    <span class="label">Anas Alqoyyum</span>
+  </a>
+  {trail && (
+    <span class="trail recede">
+      <span aria-hidden="true">/</span>
+      {trail.href ? (
+        <a href={trail.href}>{trail.label}</a>
+      ) : (
+        <span aria-current="page">{trail.label}</span>
+      )}
+    </span>
+  )}
+</span>
+
+<script>
+  const touchOnly = matchMedia('(hover: none)')
+
+  for (const name of document.querySelectorAll<HTMLElement>('.site-name')) {
+    const set = (state: 'open' | 'closed' | 'dismissed') => {
+      name.dataset.portrait = state
+    }
+    const reset = () => set('closed')
+
+    name.addEventListener('click', event => {
+      const target = event.target as Element
+      if (!touchOnly.matches || !target.closest('.portrait')) return
+      event.preventDefault()
+      set(name.dataset.portrait === 'open' ? 'closed' : 'open')
+    })
+    name.addEventListener('focusout', reset)
+    name.addEventListener('pointerleave', () => {
+      if (!touchOnly.matches) reset()
+    })
+    document.addEventListener('click', event => {
+      if (!name.contains(event.target as Node)) reset()
+    })
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') set('dismissed')
+    })
+  }
+</script>
+
+<style>
+  .name-line {
+    /* Portrait edge in px. The crop, clip and name offset all follow it. */
+    --size: 104;
+
+    --edge: calc(var(--size) * 1px);
+    --move: 200ms ease-out;
+    --zoom: 200ms ease-out;
+    --reveal: 80ms 120ms;
+    --shift: 0px;
+    --tilt: -6deg;
+    --shown: 0;
+    --shrink: 1;
+    --scale: 1;
+    --clip: calc(var(--edge) - 43px) var(--edge) 23px 0px;
+    --crop: translate(3px, calc(var(--edge) - 43px))
+      scale(calc(20.8 / var(--size)));
+
+    display: inline-flex;
+    gap: 1ch;
+    white-space: nowrap;
+  }
+
+  .site-name {
+    position: relative;
+    display: inline-block;
+  }
+
+  .label {
+    display: inline-block;
+    translate: var(--shift);
+    transition:
+      translate var(--move),
+      color 160ms;
+  }
+
+  .trail {
+    display: inline-flex;
+    gap: 1ch;
+    translate: var(--shift);
+    transition:
+      translate var(--move),
+      opacity var(--fade, 160ms) ease-out;
+  }
+
+  .trail :is(a, [aria-current]) {
+    color: var(--text);
+  }
+
+  .portrait {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    z-index: 5;
+    width: var(--edge);
+    height: var(--edge);
+    pointer-events: none;
+    rotate: var(--tilt);
+    scale: var(--scale);
+    transform-origin: 0 calc(var(--edge) - 33px);
+    transition:
+      rotate var(--move),
+      scale var(--move);
+  }
+
+  .portrait-clip {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(var(--clip) round 2px);
+    opacity: var(--shown);
+    transition:
+      clip-path var(--move),
+      opacity var(--reveal);
+  }
+
+  img {
+    position: absolute;
+    top: calc(var(--edge) * -0.04);
+    left: calc(var(--edge) * -0.04);
+    width: calc(var(--edge) * 1.192);
+    max-width: none;
+    height: auto;
+    content-visibility: visible;
+    transform: var(--crop);
+    transform-origin: 0 0;
+    transition: transform var(--zoom);
+  }
+
+  /* Without hover, a small face stays beside the name as the tap target. */
+  @media (hover: none), (max-width: 37.5rem) {
+    .name-line {
+      --shift: 28px;
+      --tilt: 0deg;
+      --shown: 1;
+      --clip: calc(var(--edge) - 43px) calc(var(--edge) - 20px) 23px 0px;
+    }
+
+    .name-line--trail {
+      --shrink: 0.75;
+    }
+
+    .portrait::before {
+      position: absolute;
+      bottom: 11px;
+      left: -10px;
+      width: 36px;
+      height: 44px;
+      content: '';
+      pointer-events: auto;
+    }
+  }
+
+  .name-line:has([data-portrait='open']),
+  .name-line:has(.site-name:focus-visible:not([data-portrait='dismissed'])) {
+    --move: 460ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    --zoom: 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal: 60ms;
+    --shift: calc(var(--edge) * var(--shrink) + 12px);
+    --tilt: 0deg;
+    --shown: 1;
+    --scale: var(--shrink);
+    --clip: 0px;
+    --crop: none;
+  }
+
+  @media (hover: hover) {
+    .name-line:has(.site-name:hover:not([data-portrait='dismissed'])) {
+      --move: 460ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      --zoom: 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      --reveal: 60ms;
+      --shift: calc(var(--edge) * var(--shrink) + 12px);
+      --tilt: 0deg;
+      --shown: 1;
+      --scale: var(--shrink);
+      --clip: 0px;
+      --crop: none;
+    }
+  }
+
+  .site-name:is(:hover, :focus-visible, [data-portrait='open']) {
+    color: #fff;
+  }
+
+  .site-name:is(:hover, [data-portrait='open']) .portrait-clip {
+    pointer-events: auto;
+  }
+</style>

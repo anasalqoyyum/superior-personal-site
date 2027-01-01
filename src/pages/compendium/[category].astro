@@ -38,20 +38,23 @@ const byYear = years.map(y => ({
 }))
 ---
 
-<Layout title={`${title} - Anas Alqoyyum`} description={description}>
-  <section class="mx-auto w-full">
-    <h1 class="text-center text-4xl font-extrabold tracking-tight sm:text-5xl">
-      Compendium
-    </h1>
-    <p class="mt-2 text-center text-[var(--text-muted)]">
+<Layout
+  title={`${title} - Anas Alqoyyum`}
+  description={description}
+  trail={{ label: 'Compendium', href: '/compendium' }}
+  width="wide"
+>
+  <section class="recede w-full">
+    <h1 class="font-medium text-[var(--text)]">Compendium</h1>
+    <p class="mt-2 text-[var(--text-muted)]">
       Everything I’ve watched, read, and played
     </p>
-    <p class="mt-2 text-center text-sm text-[var(--text-muted)]">
+    <p class="mt-2 text-sm text-[var(--text-muted)]">
       <span aria-hidden="true">{categoryEmoji[category]}</span>
       <span>{toWordCase(category)}</span>
     </p>
 
-    <p class="mt-2 text-center">
+    <p class="mt-2">
       <a
         href="/compendium"
         class="text-sm text-[var(--text-muted)] underline underline-offset-4 transition-colors duration-200 hover:text-[var(--accent-hover)]"

@@ -181,9 +181,12 @@ importers:
       '@fontsource-variable/source-serif-4':
         specifier: ^6.0.2
         version: 6.0.2
-      '@fontsource/commit-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
+      '@fontsource/openmono':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource/openmono-kinky':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@tailwindcss/vite':
         specifier: ^4.3.4
         version: 4.3.4(vite@8.3.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -218,9 +221,6 @@ importers:
       oxlint:
         specifier: ^1.91.0
         version: 1.91.0
-      reading-time:
-        specifier: ^1.5.0
-        version: 1.5.0
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -680,8 +680,11 @@ packages:
   '@fontsource-variable/source-serif-4@6.0.2':
     resolution: {integrity: sha512-5sg7AUyv+h+nOM1vFmr1v/lq0Ud/8oAImPRlL1qVR3TclKjmrzzVEszwJE5h8dxaBdupsZ21+2ZoQLvtdOvbnA==}
 
-  '@fontsource/commit-mono@5.3.0':
-    resolution: {integrity: sha512-Bs+zlEWHDgk/cCVWEMJJaA7LbBU3Ixi5Zums+SSwMKdm2N7RJ4P7jCJTwsMHRt5WFiXYB0tu0q9HMfkn0YsLsQ==}
+  '@fontsource/openmono-kinky@6.0.2':
+    resolution: {integrity: sha512-Qm1ayQXGdxN10ipTWOlqRKk6ubZLwrmd6ErBCwWDNKxxs9h12YQGCmQd2LL/SEuJT/ro0u2kPwaTOsQPVIeZhQ==}
+
+  '@fontsource/openmono@6.0.2':
+    resolution: {integrity: sha512-mNCUfRR7rv52S9DkwhqGLDP81N0dGAd5L8GlMUV83ezVvKxBftFtdmJnYLaIJGLIa6Skybgi64R1ulHxeUMSLA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2178,9 +2181,6 @@ packages:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
 
-  reading-time@1.5.0:
-    resolution: {integrity: sha512-onYyVhBNr4CmAxFsKS7bz+uTLRakypIe4R+5A824vBSkQy/hB3fZepoVEf8OVAxzLvK+H/jm9TzpI3ETSm64Kg==}
-
   regex-recursion@6.0.2:
     resolution: {integrity: sha512-0YCaSCq2VRIebiaUviZNs0cBz1kg5kVS2UKUfNIx8YVs1cN3AV7NTctO5FOKBA+UT2BPJIWZauYHPqJODG50cg==}
 
@@ -3081,7 +3081,9 @@ snapshots:
 
   '@fontsource-variable/source-serif-4@6.0.2': {}
 
-  '@fontsource/commit-mono@5.3.0': {}
+  '@fontsource/openmono-kinky@6.0.2': {}
+
+  '@fontsource/openmono@6.0.2': {}
 
   '@img/colour@1.1.0': {}
 
@@ -4341,8 +4343,6 @@ snapshots:
   radix3@1.1.2: {}
 
   readdirp@5.1.1: {}
-
-  reading-time@1.5.0: {}
 
   regex-recursion@6.0.2:
     dependencies:

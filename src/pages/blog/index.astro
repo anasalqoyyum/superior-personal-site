@@ -1,68 +1,67 @@
 ---
 import { getCollection } from 'astro:content'
-import BlogItem from '../../components/BlogItem.astro'
 import PostList from '../../components/PostList.astro'
 import { SITE_TITLE } from '../../consts'
 import Layout from '../../layouts/Layout.astro'
 import { isPostListed } from '../../utils/post-visibility'
 
-const posts = (await getCollection('blog'))
-  .filter(post => !post.data.hidden && post.id.includes('en/'))
+const allPosts = await getCollection('blog')
+const indonesianIds = new Set(
+  allPosts.filter(post => post.id.startsWith('id/')).map(post => post.id)
+)
+const posts = allPosts
+  .filter(post => !post.data.hidden && post.id.startsWith('en/'))
   .sort(
     (a, b) => Date.parse(b.data.publishedAt) - Date.parse(a.data.publishedAt)
   )
 
-const postsByYear = posts.reduce(
-  (entries, post) => {
-    const year = new Date(post.data.publishedAt).getFullYear()
-    entries[year] ??= []
-    entries[year].push(post)
-    return entries
-  },
-  {} as Record<number, typeof posts>
+const postsByYear = Map.groupBy(posts, post =>
+  new Date(post.data.publishedAt).getUTCFullYear()
 )
-
-const years = Object.keys(postsByYear)
-  .map(Number)
-  .sort((a, b) => b - a)
 const now = Date.now()
-const listedCountsByYear = new Map(
-  years.map(year => [
-    year,
-    postsByYear[year].filter(post => isPostListed({ ...post.data, now })).length
-  ])
-)
 ---
 
-<Layout title={`Writing — ${SITE_TITLE}`}>
-  <header class="page-heading">
-    <h1>Writing</h1>
-  </header>
+<Layout title={`Writing — ${SITE_TITLE}`} trail={{ label: 'Writing' }}>
+  <h1 class="sr-only">Writing</h1>
 
   <PostList>
-    <div class="writing-years">
-      {years.map(year => (
+    <div class="years">
+      {[...postsByYear].map(([year, yearPosts]) => (
         <section
-          class="year-group"
           aria-labelledby={`year-${year}`}
           data-post-year
-          hidden={listedCountsByYear.get(year) === 0}
+          hidden={!yearPosts.some(post => isPostListed({ ...post.data, now }))}
         >
-          <div class="year-rail">
-            <h2 id={`year-${year}`}>{year}</h2>
-            <span data-post-count>{listedCountsByYear.get(year)} entries</span>
-          </div>
-          <ol>
-            {postsByYear[year].map(post => (
-              <li
-                data-post
-                data-list-after={post.data.listAfter}
-                hidden={!isPostListed({ ...post.data, now })}
-              >
-                <BlogItem url={`/blog/${post.id}`} {...post.data} />
-              </li>
-            ))}
-          </ol>
+          <h2 id={`year-${year}`} class="quiet recede">
+            {year}
+          </h2>
+          <ul>
+            {yearPosts.map(post => {
+              const indonesianId = post.id.replace(/^en\//, 'id/')
+
+              return (
+                <li
+                  data-post
+                  data-list-after={post.data.listAfter}
+                  hidden={!isPostListed({ ...post.data, now })}
+                >
+                  <a class="post-link" href={`/blog/${post.id}`}>
+                    {post.data.title}
+                  </a>
+                  {indonesianIds.has(indonesianId) && (
+                    <a
+                      class="post-link translation"
+                      href={`/blog/${indonesianId}`}
+                      hreflang="id"
+                      aria-label={`${post.data.title}, in Indonesian`}
+                    >
+                      ID
+                    </a>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
         </section>
       ))}
     </div>
@@ -70,57 +69,32 @@ const listedCountsByYear = new Map(
 </Layout>
 
 <style>
-  .writing-years {
-    border-top: 1px solid var(--border);
-  }
-
-  .year-group {
+  .years {
     display: grid;
-    border-bottom: 1px solid var(--border);
-    grid-template-columns: minmax(8rem, 0.28fr) minmax(0, 1fr);
+    gap: 1.625rem;
   }
 
-  .year-rail {
-    padding: 1.65rem 2rem 1.65rem 0;
-    border-right: 1px solid var(--border);
+  h2 {
+    margin-bottom: 0.375rem;
   }
 
-  .year-rail h2 {
+  .post-link {
+    color: var(--text);
+  }
+
+  .post-link:hover {
+    color: #fff;
+  }
+
+  .translation {
+    margin-left: 1ch;
     color: var(--accent);
-    font-size: var(--size-label);
-    font-weight: 500;
   }
 
-  .year-rail span {
-    display: block;
-    margin-top: 0.4rem;
-    color: var(--text-muted);
-    font-size: var(--size-meta);
-  }
-
-  .year-group ol {
-    padding-left: clamp(1.25rem, 4vw, 3rem);
-  }
-
-  .year-group li:last-child :global(.writing-entry) {
-    border-bottom: 0;
-  }
-
-  @media (max-width: 42rem) {
-    .year-group {
-      grid-template-columns: 1fr;
-    }
-
-    .year-rail {
-      display: flex;
-      padding: 1.5rem 0 0;
-      border-right: 0;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-
-    .year-group ol {
-      padding-left: 0;
+  @media (max-width: 37.5rem) {
+    ul {
+      display: grid;
+      gap: 0.5rem;
     }
   }
 </style>
