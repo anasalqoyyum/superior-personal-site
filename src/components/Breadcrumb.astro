@@ -1,0 +1,39 @@
+---
+import portraitIcon from '../assets/icons/portrait.png'
+import IconLink from './IconLink.astro'
+
+export interface Props {
+  trail: { label: string; href?: string }
+}
+
+const { trail } = Astro.props
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <IconLink href="/" label="Anas Alqoyyum" icon={portraitIcon} />
+  <span class="trail recede">
+    <span aria-hidden="true">/</span>
+    {trail.href ? (
+      <a href={trail.href}>{trail.label}</a>
+    ) : (
+      <span aria-current="page">{trail.label}</span>
+    )}
+  </span>
+</nav>
+
+<style>
+  .breadcrumb,
+  .trail {
+    display: flex;
+    gap: 1ch;
+    white-space: nowrap;
+  }
+
+  .breadcrumb :global(.icon-link) {
+    color: inherit;
+  }
+
+  .trail :is(a, [aria-current]) {
+    color: var(--text);
+  }
+</style>

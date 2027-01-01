@@ -1,12 +1,13 @@
 ---
 import type { Props as HeadProps } from '../components/BaseHead.astro'
 import BaseHead from '../components/BaseHead.astro'
-import SiteName from '../components/SiteName.astro'
+import type { Props as BreadcrumbProps } from '../components/Breadcrumb.astro'
+import Breadcrumb from '../components/Breadcrumb.astro'
 
-type Props = HeadProps & {
-  trail?: { label: string; href?: string }
-  width?: 'text' | 'wide' | 'center'
-}
+type Props = HeadProps &
+  Partial<BreadcrumbProps> & {
+    width?: 'text' | 'wide' | 'center'
+  }
 
 const { title, description, trail, width = 'text' } = Astro.props
 ---
@@ -26,9 +27,7 @@ const { title, description, trail, width = 'text' } = Astro.props
     >
       {trail && (
         <header class="site-header">
-          <nav aria-label="Breadcrumb">
-            <SiteName href="/" trail={trail} />
-          </nav>
+          <Breadcrumb trail={trail} />
         </header>
       )}
 
