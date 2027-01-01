@@ -18,7 +18,7 @@ Remember when you were a little kid dreaming of making it big? We all were that 
 
 So why not YOU. Someone out there with half the brains (twice as stupid, in other words) already did it. WHY NOT YOU.
 
-I wrote about [Venat's question in Endwalker](/blog/en/endwalker-retrospective) before: **"Has the journey been good? Has it been worthwhile?"** It doesnt pretend the road doesnt hurt. It just asks if the walking was worth it anyway. And the game's answer is basically **forge ahead**. Not because the dark goes away, but because there is always one more step, one more dawn.
+I wrote about [Venat's question in Endwalker](/blog/en/endwalker-retrospective/) before: **"Has the journey been good? Has it been worthwhile?"** It doesnt pretend the road doesnt hurt. It just asks if the walking was worth it anyway. And the game's answer is basically **forge ahead**. Not because the dark goes away, but because there is always one more step, one more dawn.
 
 I think about that a lot when I want to quit. The question isnt "am I winning". Its "was I walking, and did I care while I did it". Most days the honest answer is yes, and that is enough to take the next step.
 

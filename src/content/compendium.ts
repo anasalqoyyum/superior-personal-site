@@ -123,7 +123,7 @@ export const entries: CompendiumEntry[] = [
     categories: 'event',
     date: '2024-11-20',
     year: 2024,
-    href: '/blog/en/closing-up-on-2024',
+    href: '/blog/en/closing-up-on-2024/',
     img: '/assets/retro_2024.webp'
   },
   {
@@ -179,7 +179,7 @@ export const entries: CompendiumEntry[] = [
     categories: 'book',
     date: '2024-05-01',
     year: 2024,
-    href: '/blog/en/doing-things',
+    href: '/blog/en/doing-things/',
     img: '/assets/doing_thing.webp'
   },
   {
@@ -187,7 +187,7 @@ export const entries: CompendiumEntry[] = [
     categories: 'book',
     date: '2024-03-26',
     year: 2024,
-    href: '/blog/en/types-of-luck',
+    href: '/blog/en/types-of-luck/',
     img: '/assets/luck.webp'
   },
   {
@@ -195,7 +195,7 @@ export const entries: CompendiumEntry[] = [
     categories: 'book',
     date: '2024-03-27',
     year: 2024,
-    href: '/blog/id/types-of-luck',
+    href: '/blog/id/types-of-luck/',
     img: '/assets/luck_2.webp'
   },
   {

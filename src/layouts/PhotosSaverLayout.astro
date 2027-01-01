@@ -6,9 +6,9 @@ import { SOCIAL_LINK } from '../consts'
 const { title, description } = Astro.props as HeadProps
 
 const navLinks = [
-  ['Overview', '/photos-saver'],
-  ['Privacy Policy', '/photos-saver/privacy-policy'],
-  ['Terms of Service', '/photos-saver/terms-of-service']
+  ['Overview', '/photos-saver/'],
+  ['Privacy Policy', '/photos-saver/privacy-policy/'],
+  ['Terms of Service', '/photos-saver/terms-of-service/']
 ]
 ---
 
@@ -23,7 +23,7 @@ const navLinks = [
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div class="space-y-1">
             <a
-              href="/photos-saver"
+              href="/photos-saver/"
               class="text-lg font-semibold tracking-tight text-stone-950 dark:text-zinc-50"
             >
               Photos Saver
