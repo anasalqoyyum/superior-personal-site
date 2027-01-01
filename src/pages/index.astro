@@ -182,6 +182,59 @@ const links = [
         all posts
       </a>
     </section>
+
+    <script is:inline>
+      ;(() => {
+        const home = document.currentScript.parentElement
+        const icon = home.querySelector('a[href="https://accelbyte.io/"] img')
+        if (
+          !icon ||
+          !matchMedia('(prefers-reduced-motion: no-preference)').matches
+        )
+          return
+
+        const navigation = performance.getEntriesByType('navigation')[0]
+        try {
+          if (
+            navigation?.type !== 'reload' &&
+            sessionStorage.getItem('home-revealed')
+          )
+            return
+          sessionStorage.setItem('home-revealed', '1')
+        } catch {
+          return
+        }
+
+        const bounds = home.getBoundingClientRect()
+        const mark = icon.getBoundingClientRect()
+        const x = mark.left + mark.width / 2 - bounds.left
+        const y = mark.top + mark.height / 2 - bounds.top
+        const radius = Math.hypot(
+          Math.max(x, bounds.width - x),
+          Math.max(y, bounds.height - y)
+        )
+        const start = performance.now()
+
+        function reveal(now) {
+          const progress = Math.max(0, (now - start - 120) / 850)
+          if (progress >= 1 || home.matches(':focus-within')) {
+            home.style.removeProperty('mask-image')
+            return
+          }
+
+          const edge = 12 + radius * progress ** 2 * (3 - 2 * progress)
+          const fade = Math.min(160, edge * 0.8)
+          home.style.maskImage = `radial-gradient(circle at ${x}px ${y}px, black ${edge}px, transparent ${edge + fade}px)`
+          requestAnimationFrame(reveal)
+        }
+
+        icon.animate(
+          { scale: [0, 1.15, 1], transformOrigin: ['center', 'center'] },
+          { duration: 300, easing: 'ease-out' }
+        )
+        reveal(start)
+      })()
+    </script>
   </div>
 </Layout>
 
