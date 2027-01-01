@@ -138,11 +138,12 @@
     [data-portrait='open']
   )
   :is(
-    .recede,
+    .recede:not(:has(.icon-link:focus-visible)),
     :is(.icon-link, .post-link, .site-name):not(
       :hover,
       :focus-visible,
-      [data-portrait='open']
+      [data-portrait='open'],
+      .recede *
     )
   ) {
   --fade: 240ms;
@@ -153,11 +154,12 @@
 @media (hover: hover) {
   .site-shell:has(:is(.icon-link, .post-link, .site-name):hover)
     :is(
-      .recede,
+      .recede:not(:has(.icon-link:hover)),
       :is(.icon-link, .post-link, .site-name):not(
         :hover,
         :focus-visible,
-        [data-portrait='open']
+        [data-portrait='open'],
+        .recede *
       )
     ) {
     --fade: 240ms;

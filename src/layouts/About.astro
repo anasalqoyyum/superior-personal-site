@@ -16,17 +16,36 @@ const { title } = Astro.props.content
     display: grid;
     gap: 1.625rem;
     text-wrap: pretty;
+    transition:
+      color 240ms,
+      opacity var(--fade, 160ms) ease-out;
   }
 
   .letter :global(a) {
     color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 0.25em;
     transition: color 160ms;
   }
 
-  .letter :global(a:hover) {
+  .letter :global(:is(a:not(.icon-link), .icon-link .label)) {
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.25em;
+  }
+
+  .letter :global(a:not(.icon-link):hover) {
     color: var(--accent-hover);
+  }
+
+  /* Opacity would fade the link along with its paragraph, so darken by color. */
+  .letter:has(:global(.icon-link:focus-visible)),
+  .letter:has(:global(.icon-link:focus-visible)) :global(a:not(.icon-link)) {
+    color: color-mix(in srgb, var(--text-prose) 45%, var(--bg));
+  }
+
+  @media (hover: hover) {
+    .letter:has(:global(.icon-link:hover)),
+    .letter:has(:global(.icon-link:hover)) :global(a:not(.icon-link)) {
+      color: color-mix(in srgb, var(--text-prose) 45%, var(--bg));
+    }
   }
 </style>
