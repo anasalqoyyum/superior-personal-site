@@ -97,11 +97,14 @@
   width: min(100% - 2.5rem, 68.75rem);
 }
 
+/* Grows to 20px while the home page, about 45 lines tall in em, still fits. */
 .site-shell--center {
   display: grid;
-  width: min(100% - 2.5rem, 40rem);
+  width: min(100% - 2.5rem, 40em);
   min-height: 100dvh;
+  padding-block: 5.5rem;
   align-content: center;
+  font-size: clamp(1rem, min((100svh - 11rem) / 45, 1.5vw), 1.25rem);
 }
 
 .site-header {

@@ -67,10 +67,11 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
 
 <style>
   .name-line {
-    /* Portrait edge in px. The crop, clip and name offset all follow it. */
+    /* Portrait edge in px beside 16px text. It grows with the text, and the
+       crop, clip and name offset follow it. */
     --size: 104;
 
-    --edge: calc(var(--size) * 1px);
+    --edge: calc(var(--size) * 0.0625em);
     --move: 200ms ease-out;
     --zoom: 200ms ease-out;
     --reveal: 80ms 120ms;
@@ -79,8 +80,8 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
     --shown: 0;
     --shrink: 1;
     --scale: 1;
-    --clip: calc(var(--edge) - 43px) var(--edge) 23px 0px;
-    --crop: translate(3px, calc(var(--edge) - 43px))
+    --clip: calc(var(--edge) - 2.6875em) var(--edge) 1.4375em 0px;
+    --crop: translate(0.1875em, calc(var(--edge) - 2.6875em))
       scale(calc(20.8 / var(--size)));
 
     display: inline-flex;
@@ -116,7 +117,7 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
 
   .portrait {
     position: absolute;
-    bottom: -20px;
+    bottom: -1.25em;
     left: 0;
     z-index: 5;
     width: var(--edge);
@@ -124,7 +125,7 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
     pointer-events: none;
     rotate: var(--tilt);
     scale: var(--scale);
-    transform-origin: 0 calc(var(--edge) - 33px);
+    transform-origin: 0 calc(var(--edge) - 2.0625em);
     transition:
       rotate var(--move),
       scale var(--move);
@@ -156,10 +157,11 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
   /* Without hover, a small face stays beside the name as the tap target. */
   @media (hover: none), (max-width: 37.5rem) {
     .name-line {
-      --shift: 28px;
+      --shift: 1.75em;
       --tilt: 0deg;
       --shown: 1;
-      --clip: calc(var(--edge) - 43px) calc(var(--edge) - 20px) 23px 0px;
+      --clip: calc(var(--edge) - 2.6875em) calc(var(--edge) - 1.25em) 1.4375em
+        0px;
     }
 
     .name-line--trail {
@@ -168,10 +170,10 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
 
     .portrait::before {
       position: absolute;
-      bottom: 11px;
-      left: -10px;
-      width: 36px;
-      height: 44px;
+      bottom: 0.6875em;
+      left: -0.625em;
+      width: 2.25em;
+      height: 2.75em;
       content: '';
       pointer-events: auto;
     }
@@ -182,7 +184,7 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
     --move: 460ms cubic-bezier(0.34, 1.4, 0.64, 1);
     --zoom: 460ms cubic-bezier(0.22, 1, 0.36, 1);
     --reveal: 60ms;
-    --shift: calc(var(--edge) * var(--shrink) + 12px);
+    --shift: calc(var(--edge) * var(--shrink) + 0.75em);
     --tilt: 0deg;
     --shown: 1;
     --scale: var(--shrink);
@@ -195,7 +197,7 @@ const portrait = await getImage({ src: avatar, width: 400, format: 'webp' })
       --move: 460ms cubic-bezier(0.34, 1.4, 0.64, 1);
       --zoom: 460ms cubic-bezier(0.22, 1, 0.36, 1);
       --reveal: 60ms;
-      --shift: calc(var(--edge) * var(--shrink) + 12px);
+      --shift: calc(var(--edge) * var(--shrink) + 0.75em);
       --tilt: 0deg;
       --shown: 1;
       --scale: var(--shrink);
