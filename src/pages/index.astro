@@ -17,12 +17,12 @@ import xIcon from '../assets/icons/x.svg'
 import IconLink from '../components/IconLink.astro'
 import PostList from '../components/PostList.astro'
 import SiteName from '../components/SiteName.astro'
+import { SITE_TITLE } from '../consts'
 import Layout from '../layouts/Layout.astro'
 import { opusMagnumSolutions } from '../utils/opus-magnum'
 import { formatPostDate } from '../utils/post-date'
 import { isPostListed } from '../utils/post-visibility'
 
-const title = 'Anas Alqoyyum — Software Engineer'
 const pinnedPostId = 'en/words-of-encouragement'
 const englishPosts = (await getCollection('blog'))
   .filter(post => !post.data.hidden && post.id.includes('en/'))
@@ -109,7 +109,7 @@ const links = [
 ]
 ---
 
-<Layout title={title} width="center">
+<Layout title={SITE_TITLE} width="center">
   <div class="home">
     <h1>
       <SiteName href="/about" />
