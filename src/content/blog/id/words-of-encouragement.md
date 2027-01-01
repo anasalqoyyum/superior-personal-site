@@ -18,7 +18,7 @@ Inget gak waktu kamu masih anak kecil yang mimpi jadi orang besar? Kita semua pe
 
 Jadi kenapa gak KAMU. Di luar sana ada orang dengan otak setengahnya (alias dua kali lebih bodoh) yang udah berhasil. KENAPA GAK KAMU.
 
-Aku pernah nulis soal [pertanyaan Venat di Endwalker](/blog/en/endwalker-retrospective): **"Has the journey been good? Has it been worthwhile?"** Pertanyaan itu gak pura-pura bilang jalannya gak sakit. Dia cuma nanya, apa perjalanannya tetap sepadan. Dan jawaban gamenya kurang lebih **forge ahead**. Bukan karena gelapnya hilang, tapi karena selalu ada satu langkah lagi, satu fajar lagi.
+Aku pernah nulis soal [pertanyaan Venat di Endwalker](/blog/en/endwalker-retrospective/): **"Has the journey been good? Has it been worthwhile?"** Pertanyaan itu gak pura-pura bilang jalannya gak sakit. Dia cuma nanya, apa perjalanannya tetap sepadan. Dan jawaban gamenya kurang lebih **forge ahead**. Bukan karena gelapnya hilang, tapi karena selalu ada satu langkah lagi, satu fajar lagi.
 
 Aku sering mikirin itu pas pengen berhenti. Pertanyaannya bukan "aku menang gak". Tapi "aku udah jalan gak, dan aku peduli gak selama jalan". Hampir tiap hari jawaban jujurnya iya, dan itu cukup buat ambil langkah berikutnya.
 

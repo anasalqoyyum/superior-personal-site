@@ -45,13 +45,13 @@ const now = Date.now()
                   data-list-after={post.data.listAfter}
                   hidden={!isPostListed({ ...post.data, now })}
                 >
-                  <a class="post-link" href={`/blog/${post.id}`}>
+                  <a class="post-link" href={`/blog/${post.id}/`}>
                     {post.data.title}
                   </a>
                   {indonesianIds.has(indonesianId) && (
                     <a
                       class="post-link translation"
-                      href={`/blog/${indonesianId}`}
+                      href={`/blog/${indonesianId}/`}
                       hreflang="id"
                       aria-label={`${post.data.title}, in Indonesian`}
                     >

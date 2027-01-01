@@ -87,14 +87,14 @@ const projects = [
   {
     label: 'Opus Magnum',
     note: `${opusMagnumSolutions.length} puzzle machines, recorded`,
-    href: '/opus-magnum',
+    href: '/opus-magnum/',
     icon: opusIcon,
     color: '#6fbfa9'
   }
 ]
 
 const links = [
-  { label: 'About', href: '/about', icon: portraitIcon },
+  { label: 'About', href: '/about/', icon: portraitIcon },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/anasalqoyyum/',
@@ -112,7 +112,7 @@ const links = [
 <Layout title={SITE_TITLE} width="center">
   <div class="home">
     <h1>
-      <SiteName href="/about" />
+      <SiteName href="/about/" />
     </h1>
 
     <p class="intro quiet">
@@ -169,7 +169,7 @@ const links = [
             >
               <IconLink
                 layout="post"
-                href={`/blog/${post.id}`}
+                href={`/blog/${post.id}/`}
                 label={post.data.title}
                 icon={penIcon}
                 note={`${post.id === pinnedPostId ? 'pinned, ' : ''}${formatPostDate(post.data.publishedAt)}`}
@@ -178,7 +178,7 @@ const links = [
           ))}
         </ul>
       </PostList>
-      <a class="post-link quiet quiet-link" href="/blog">
+      <a class="post-link quiet quiet-link" href="/blog/">
         all posts
       </a>
     </section>
