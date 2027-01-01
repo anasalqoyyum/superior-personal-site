@@ -10,8 +10,8 @@ const { frontmatter } = Astro.props as { frontmatter: Frontmatter }
 const { title, description = 'Markdown rendering reference' } = frontmatter
 ---
 
-<Layout title={title} description={description}>
-  <section class="article-body prose">
+<Layout title={title} description={description} trail={{ label: title }}>
+  <section class="article-body recede prose">
     <slot />
   </section>
 </Layout>

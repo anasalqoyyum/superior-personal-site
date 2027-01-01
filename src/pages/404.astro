@@ -1,57 +1,35 @@
 ---
+import penIcon from '../assets/icons/pen.svg'
+import portraitIcon from '../assets/icons/portrait.png'
+import IconLink from '../components/IconLink.astro'
 import Layout from '../layouts/Layout.astro'
 ---
 
-<Layout title="Not Found">
-  <section class="not-found">
-    <div class="error-code" aria-hidden="true">
-      418
-    </div>
-    <h1>I’m a teapot.</h1>
-    <p class="error-copy">
-      Actually, the page hasn’t been found, but 404 is too boring.
+<Layout title="Not Found" width="center">
+  <div class="not-found quiet">
+    <h1 class="recede">418 I'm a teapot.</h1>
+    <p class="recede">
+      Actually, the page hasn't been found, but 404 is too boring.
     </p>
-    <a href="/">Return home</a>
-  </section>
+    <p>
+      <span class="recede">Go</span>{' '}
+      <IconLink href="/" label="home" icon={portraitIcon} />{' '}
+      <span class="recede">or read</span>{' '}
+      <IconLink href="/blog" label="something" icon={penIcon} />
+      <span class="recede">.</span>
+    </p>
+  </div>
 </Layout>
 
 <style>
   .not-found {
-    max-width: 46rem;
-  }
-
-  .error-code {
-    margin-top: 2rem;
-    color: var(--border-strong);
-    font-size: clamp(5rem, 18vw, 11rem);
-    font-weight: 500;
-    letter-spacing: -0.09em;
-    line-height: 0.8;
+    display: grid;
+    gap: 1.625em;
   }
 
   h1 {
-    margin-top: 2rem;
-    font-size: var(--size-display);
+    color: var(--text);
+    font-family: var(--font-mono);
     font-weight: 500;
-    letter-spacing: -0.04em;
-  }
-
-  .error-copy {
-    max-width: 38rem;
-    margin-top: 1rem;
-    color: var(--text-muted);
-    font-size: var(--size-body);
-    line-height: 1.8;
-  }
-
-  a {
-    display: inline-block;
-    margin-top: 2.5rem;
-    font-size: var(--size-label);
-    transition: color 240ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  a:hover {
-    color: var(--accent-hover);
   }
 </style>
